@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: payment-service-medibridge
+  profiles:
+    active: dev
+
+server:
+  port: 8087
+  servlet:
+    context-path: /
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+stripe:
+  currency: eur
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET:whsec_test}
+  publishable:
+    key: pk_test_51Sv2MjEaGd5f8PgS67YvXzbZWiNRrOQqD5lbPPyeP7y6HjuBeeYNYswIWWyyc71xDaBll72yGrX1U2BTuv7JHJ8m003AKJgeiN
+  secret:
+    key: sk_test_51Sv2MjEaGd5f8PgSCYATmkrzqWB4M0mDkfnfCrKuqH0bT9GavBRAZv1Cfk9ZSglDs05iXrI7x8B1Kc2EmMoci3LK00a8mBSpWh

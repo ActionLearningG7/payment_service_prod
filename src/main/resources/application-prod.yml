@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+    show-sql: false
+  
+  
+  data:
+    redis:
+      host: ${REDIS_HOST:redis-pdm_.railway.internal}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    consumer:
+      group-id: payment_group_prod
+      auto-offset-reset: latest
+    producer:
+      retries: 3
+      acks: all
+
+logging:
+  level:
+    com.medibridge: INFO
